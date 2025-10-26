@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca - Dashboard</title>
+    
+    <link rel="icon" href="img/favi/books-stack-of-three.png" type="image/png">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css"> 
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body id="page-top" class="dark-theme">
+
+    <header class="navbar navbar-expand navbar-dark bg-dark topbar mb-4 static-top shadow">
+        <div class="container-fluid">
+            <h1 class="h3 mb-0 text-white">
+                <i class="fas fa-book me-2 logo-icon"></i>
+                Biblioteca
+            </h1>
+        </div>
+    </header>
+    
+    <main class="container-fluid">
+
+        <div class="row mb-4">
+            <div class="col-xl-6 col-lg-6 mb-4">
+                <div class="card shadow h-100 p-3 bg-dark-card text-white chart-card"> 
+                    <div class="card-header py-3 border-0">
+                        <h6 class="m-0 font-weight-bold text-white">Livros por Gênero</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="generoChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 mb-4">
+                <div class="card shadow h-100 p-3 bg-dark-card text-white chart-card">
+                    <div class="card-header py-3 border-0">
+                        <h6 class="m-0 font-weight-bold text-white">Livros por Editora</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="editoraChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-xl-6 col-lg-6 mb-4">
+                <div class="card shadow h-100 p-3 bg-dark-card text-white chart-card">
+                    <div class="card-header py-3 border-0">
+                        <h6 class="m-0 font-weight-bold text-white">Top 5 Autores</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="topAutoresChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-6 col-lg-6 mb-4">
+                <div class="card shadow h-100 p-3 bg-dark-card text-white chart-card">
+                    <div class="card-header py-3 border-0">
+                        <h6 class="m-0 font-weight-bold text-white">Gêneros vs. Letra Inicial</h6>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="letraInicialChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <section id="tabs-section" class="mb-5">
+            <div class="card shadow bg-dark-card text-white">
+                <div class="card-header py-0 border-0">
+                    <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="crud-tab" data-bs-toggle="tab" href="#crud-content" role="tab" aria-controls="crud-content" aria-selected="true">Gerenciar Livros</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="api-tab" data-bs-toggle="tab" href="#api-content" role="tab" aria-controls="api-content" aria-selected="false">Buscar na Web</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="myTabContent">
+                        
+                        <div class="tab-pane fade show active" id="crud-content" role="tabpanel" aria-labelledby="crud-tab">
+                            <h4 class="text-white mb-3">Adicionar/Editar Livro</h4>
+                            <form id="livro-form">
+                                <input type="hidden" id="livro-id">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6"><input type="text" id="nome" class="form-control bg-dark-input text-white border-0" placeholder="Nome do Livro" required></div>
+                                    <div class="col-md-6"><input type="text" id="autor" class="form-control bg-dark-input text-white border-0" placeholder="Autor" required></div>
+                                    <div class="col-md-6"><input type="text" id="editora" class="form-control bg-dark-input text-white border-0" placeholder="Editora" required></div>
+                                    <div class="col-md-6"><input type="text" id="genero" class="form-control bg-dark-input text-white border-0" placeholder="Gênero" required></div>
+                                    <div class="col-12"><button type="submit" class="btn btn-success"><i class="fas fa-save"></i> Salvar Livro</button></div>
+                                </div>
+                            </form>
+
+                            <h4 class="text-white mt-4 mb-3">Coleção (Tabela)</h4>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th><th>Autor</th><th>Editora</th><th>Gênero</th><th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="livros-list">
+                                        </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="api-content" role="tabpanel" aria-labelledby="api-tab">
+                            <h4 class="text-white mb-3">Buscar Livros na Web 
+
+                            </h4>
+                            <div class="input-group mb-3">
+                                <input type="text" id="api-search-term" class="form-control bg-dark-input text-white border-0" placeholder="Buscar livro pelo nome...">
+                                <button class="btn btn-info text-white" type="button" id="search-api-btn"><i class="fas fa-search"></i> Buscar</button>
+                            </div>
+                            <div id="api-results" class="p-3 border rounded bg-dark-input text-white">
+                                <p class="mb-0 text-secondary">Resultados da busca aparecerão aqui.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    <footer class="bg-dark-footer shadow-sm mt-auto">
+        <div class="container-fluid py-3">
+            <div class="copyright text-center text-white-50">
+                <span>Dashboard - Programação para web &copy;Biblioteca 2025</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
